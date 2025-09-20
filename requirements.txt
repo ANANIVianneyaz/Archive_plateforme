@@ -1,0 +1,27 @@
+# Dépendances pour Archive Platform
+# ⚠️ VERSIONS AVEC VULNÉRABILITÉS INTENTIONNELLES POUR LA FORMATION
+# NE PAS UTILISER EN PRODUCTION
+
+# Framework principal
+Flask==2.0.3             # Vulnérabilités connues CVE-2023-30861
+Werkzeug==2.0.3          # Vulnérabilités de debug
+Jinja2==3.0.3            # Template injection potential
+
+# Dépendances core
+click==8.0.4
+itsdangerous==2.0.1      # Algorithme faible de signature
+MarkupSafe==2.0.1
+
+# Dépendances additionnelles avec vulnérabilités
+Pillow==8.3.2            # CVE-2021-34552 - Buffer overflow
+requests==2.25.1         # CVE-2021-33503 - Path disclosure
+urllib3==1.26.5          # Versions obsolètes
+pyyaml==5.4.1            # CVE-2020-14343 - Code execution
+
+# Utilitaires (versions obsolètes intentionnelles)
+certifi==2021.5.30       # Certificats obsolètes
+charset-normalizer==2.0.4
+idna==2.10               # Version obsolète
+
+# Note: Ces versions contiennent des vulnérabilités connues
+# À des fins éducatives uniquement
