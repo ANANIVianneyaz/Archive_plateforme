@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: archive-platform
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persister la base de données
+      - ./database.db:/app/database.db
+      # Persister les fichiers uploadés
+      - ./uploads:/app/uploads
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - archive-network
+
+networks:
+  archive-network:
+    driver: bridge
+
+volumes:
+  # Déclaration des volumes (optionnel pour documentation)
+  database:
+  uploads:
