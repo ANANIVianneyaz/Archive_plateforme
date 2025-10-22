@@ -776,7 +776,17 @@ function deleteNote(noteId) {
 }
 
 function addLabelToFolder(folderId) {
-    labelsManager.openAddLabelModal(folderId);
+    // Ouvrir le modal d'ajout d'étiquette
+    const modal = document.getElementById('addLabelModal');
+    const folderIdInput = document.getElementById('modal_folder_id');
+    if (folderIdInput) {
+        folderIdInput.value = folderId;
+    }
+    modalManager.open('addLabelModal');
+}
+
+function closeAddLabelModal() {
+    modalManager.close(document.getElementById('addLabelModal'));
 }
 
 function removeLabelFromFolder(folderId, labelId) {
