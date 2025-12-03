@@ -4,7 +4,7 @@
 
 # Framework principal
 Flask==2.0.3             # Vulnérabilités connues CVE-2023-30861
-Werkzeug==2.0.3          # Vulnérabilités de debug
+Werkzeug==3.1.4          # Vulnérabilités de debug
 Jinja2==3.0.3            # Template injection potential
 
 # Dépendances core
